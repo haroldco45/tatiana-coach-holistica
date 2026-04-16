@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tatiana · Coach Holística</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8D08A;
+  --gold-pale: #F7F0DC;
+  --deep: #1A1228;
+  --deep2: #251A38;
+  --deep3: #2F2148;
+  --violet: #6B4FA0;
+  --violet-light: #9B7FCC;
+  --violet-pale: #EDE8F7;
+  --teal: #3AAFA9;
+  --teal-pale: #E0F5F4;
+  --rose: #C97B84;
+  --rose-pale: #F9ECEE;
+  --surface: #FDFBF7;
+  --surface2: #F5F0EA;
+  --border: rgba(201,168,76,0.2);
+  --border2: rgba(107,79,160,0.15);
+  --text: #1A1228;
+  --text2: #5A4E72;
+  --text3: #8B7FA8;
+  --white: #FFFFFF;
+  --shadow: 0 4px 24px rgba(26,18,40,0.08);
+  --shadow2: 0 2px 12px rgba(26,18,40,0.06);
+  --r: 12px;
+  --r2: 8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--text);min-height:100vh;}
+h1,h2,h3,h4,.display{font-family:'Cormorant Garamond',serif;}
+
+/* SIDEBAR */
+.layout{display:flex;min-height:100vh;}
+.sidebar{width:260px;background:var(--deep);flex-shrink:0;display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;overflow-y:auto;}
+.sidebar-logo{padding:28px 24px 20px;border-bottom:1px solid rgba(201,168,76,0.15);}
+.logo-symbol{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);font-weight:300;letter-spacing:2px;}
+.logo-name{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--white);font-weight:400;letter-spacing:0.5px;}
+.logo-sub{font-size:11px;color:var(--gold-light);margin-top:2px;letter-spacing:1px;text-transform:uppercase;}
+.sidebar-nav{flex:1;padding:20px 0;}
+.nav-section{font-size:10px;color:rgba(201,168,76,0.5);letter-spacing:2px;text-transform:uppercase;padding:0 24px 8px;margin-top:16px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:11px 24px;cursor:pointer;color:rgba(255,255,255,0.6);font-size:13.5px;font-weight:400;transition:all .2s;border-left:2px solid transparent;text-decoration:none;}
+.nav-item:hover{background:rgba(201,168,76,0.06);color:var(--white);}
+.nav-item.active{background:rgba(201,168,76,0.1);color:var(--gold);border-left-color:var(--gold);}
+.nav-icon{font-size:16px;width:20px;text-align:center;}
+.sidebar-footer{padding:16px 24px;border-top:1px solid rgba(201,168,76,0.1);font-size:10px;color:rgba(255,255,255,0.25);line-height:1.6;}
+.sidebar-wsp{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
+.wsp-btn{display:flex;align-items:center;gap:6px;padding:7px 12px;background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.25);border-radius:6px;color:#25D366;font-size:11.5px;cursor:pointer;text-decoration:none;}
+.wsp-btn:hover{background:rgba(37,211,102,0.18);}
+
+/* MAIN */
+.main{margin-left:260px;flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.topbar-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--deep);font-weight:400;}
+.topbar-right{display:flex;align-items:center;gap:10px;}
+.clock-badge{background:var(--gold-pale);border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-size:12px;color:var(--text2);font-weight:400;}
+.btn{padding:9px 18px;border-radius:var(--r2);font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .18s;}
+.btn-primary{background:var(--violet);color:var(--white);}
+.btn-primary:hover{background:#5A3F8A;}
+.btn-gold{background:var(--gold);color:var(--deep);}
+.btn-gold:hover{background:#B8973E;}
+.btn-outline{background:transparent;border:1px solid var(--border2);color:var(--violet);}
+.btn-outline:hover{background:var(--violet-pale);}
+.btn-sm{padding:6px 14px;font-size:12px;}
+.btn-danger{background:#E24B4A;color:#fff;}
+.btn-danger:hover{background:#C23A39;}
+.content{padding:28px 32px;flex:1;}
+
+/* TABS */
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:var(--shadow2);}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:500;color:var(--deep);margin-bottom:14px;}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;}
+.metric-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow2);}
+.metric-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:400;line-height:1;}
+.metric-label{font-size:12px;color:var(--text3);margin-top:4px;letter-spacing:0.3px;}
+.metric-purple .metric-num{color:var(--violet);}
+.metric-gold .metric-num{color:var(--gold);}
+.metric-teal .metric-num{color:var(--teal);}
+.metric-rose .metric-num{color:var(--rose);}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead th{background:var(--deep);color:rgba(255,255,255,0.8);padding:11px 14px;text-align:left;font-weight:400;font-size:12px;letter-spacing:0.5px;}
+tbody tr{border-bottom:1px solid var(--border);transition:background .15s;}
+tbody tr:hover{background:var(--surface2);}
+tbody td{padding:11px 14px;color:var(--text);vertical-align:middle;}
+tbody tr:last-child{border-bottom:none;}
+
+/* BADGES */
+.badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;}
+.badge-active{background:var(--teal-pale);color:#0F6E56;}
+.badge-pending{background:#FAEEDA;color:#854F0B;}
+.badge-new{background:var(--violet-pale);color:var(--violet);}
+.badge-done{background:#F1EFE8;color:#5F5E5A;}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group.full{grid-column:1/-1;}
+label{font-size:12px;color:var(--text2);font-weight:500;letter-spacing:0.3px;}
+input,select,textarea{padding:9px 12px;border:1px solid var(--border2);border-radius:var(--r2);font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);outline:none;transition:border .18s;}
+input:focus,select:focus,textarea:focus{border-color:var(--violet);}
+textarea{resize:vertical;min-height:80px;}
+.form-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(26,18,40,0.55);z-index:200;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:var(--r);width:100%;max-width:640px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(26,18,40,0.2);}
+.modal-header{padding:20px 24px 0;display:flex;justify-content:space-between;align-items:center;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--deep);}
+.modal-close{background:none;border:none;cursor:pointer;font-size:20px;color:var(--text3);line-height:1;}
+.modal-body{padding:20px 24px 24px;}
+
+/* SESION CARD */
+.sesion-card{border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px;transition:box-shadow .18s;}
+.sesion-card:hover{box-shadow:var(--shadow);}
+.sesion-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.sesion-nombre{font-weight:500;font-size:14px;color:var(--deep);}
+.sesion-tipo{font-size:12px;color:var(--text3);margin-top:2px;}
+.sesion-fecha{font-size:12px;color:var(--violet);font-weight:500;text-align:right;}
+.prog-bar{height:4px;background:var(--surface2);border-radius:4px;margin-top:8px;}
+.prog-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--violet),var(--violet-light));}
+
+/* HERRAMIENTAS */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;}
+.tool-card{border:1px solid var(--border);border-radius:var(--r);padding:18px;cursor:pointer;transition:all .2s;}
+.tool-card:hover{border-color:var(--violet);box-shadow:var(--shadow);}
+.tool-icon{font-size:28px;margin-bottom:10px;}
+.tool-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:500;color:var(--deep);margin-bottom:4px;}
+.tool-desc{font-size:12px;color:var(--text3);}
+
+/* AGENDA */
+.agenda-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.agenda-item{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;gap:12px;}
+.agenda-dot{width:10px;height:10px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+.dot-violet{background:var(--violet);}
+.dot-teal{background:var(--teal);}
+.dot-gold{background:var(--gold);}
+.dot-rose{background:var(--rose);}
+.agenda-info{flex:1;}
+.agenda-cliente{font-weight:500;font-size:13px;color:var(--deep);}
+.agenda-tipo{font-size:12px;color:var(--text3);}
+.agenda-hora{font-size:12px;color:var(--violet);font-weight:500;margin-top:3px;}
+
+/* BACKUP */
+.backup-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.backup-card{border:1px solid var(--border);border-radius:var(--r);padding:20px;text-align:center;}
+.backup-icon{font-size:32px;margin-bottom:10px;}
+.backup-title{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--deep);margin-bottom:6px;}
+.backup-desc{font-size:12px;color:var(--text3);margin-bottom:16px;line-height:1.5;}
+
+/* INFORME */
+.informe-header{background:linear-gradient(135deg,var(--deep) 0%,var(--deep3) 100%);border-radius:var(--r);padding:24px;margin-bottom:20px;color:var(--white);}
+.informe-titulo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:var(--gold);}
+.informe-sub{font-size:13px;color:rgba(255,255,255,0.6);margin-top:4px;}
+
+/* ALERT */
+.alert{padding:12px 16px;border-radius:var(--r2);font-size:13px;margin-bottom:16px;}
+.alert-info{background:var(--violet-pale);border:1px solid var(--border2);color:var(--violet);}
+.alert-success{background:var(--teal-pale);border:1px solid rgba(58,175,169,0.3);color:#0F6E56;}
+
+/* CLIENTE DETAIL */
+.client-avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;flex-shrink:0;}
+.ca-violet{background:var(--violet-pale);color:var(--violet);}
+.ca-teal{background:var(--teal-pale);color:var(--teal);}
+.ca-gold{background:var(--gold-pale);color:#8B7A2A;}
+.ca-rose{background:var(--rose-pale);color:var(--rose);}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:20px 0;}
+
+/* FREQ TAG */
+.freq-tag{display:inline-flex;align-items:center;gap:5px;background:var(--violet-pale);color:var(--violet);border-radius:20px;padding:4px 12px;font-size:12px;margin:3px;cursor:pointer;}
+.freq-tag.selected{background:var(--violet);color:var(--white);}
+
+@media(max-width:900px){
+  .sidebar{width:200px;}
+  .main{margin-left:200px;}
+  .content{padding:20px 16px;}
+  .form-grid{grid-template-columns:1fr;}
+  .form-grid-3{grid-template-columns:1fr 1fr;}
+  .backup-grid{grid-template-columns:1fr;}
+  .agenda-grid{grid-template-columns:1fr;}
+  .card-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:650px){
+  .sidebar{transform:translateX(-100%);transition:transform .3s;}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .topbar{padding:12px 16px;}
+  .topbar-title{font-size:18px;}
+}
+
+.toast{position:fixed;bottom:24px;right:24px;background:var(--deep);color:var(--white);padding:12px 20px;border-radius:var(--r2);font-size:13px;z-index:999;transform:translateY(80px);opacity:0;transition:all .3s;pointer-events:none;border-left:3px solid var(--gold);}
+.toast.show{transform:translateY(0);opacity:1;}
+
+.empty-state{text-align:center;padding:48px 20px;color:var(--text3);}
+.empty-icon{font-size:40px;margin-bottom:12px;}
+.empty-text{font-size:14px;}
+
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.search-input{padding:8px 14px;border:1px solid var(--border2);border-radius:var(--r2);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;min-width:220px;}
+.search-input:focus{border-color:var(--violet);}
+
+.wsp-action{display:inline-flex;align-items:center;gap:5px;background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.3);border-radius:6px;padding:5px 10px;color:#25D366;font-size:12px;cursor:pointer;text-decoration:none;}
+.wsp-action:hover{background:rgba(37,211,102,0.2);}
+
+.freq-select-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-symbol">T</div>
+    <div class="logo-name">Tatiana</div>
+    <div class="logo-sub">Coach Holística · Bogotá</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section">Principal</div>
+    <a class="nav-item active" onclick="showTab('dashboard',this)">
+      <span class="nav-icon">◈</span> Dashboard
+    </a>
+    <a class="nav-item" onclick="showTab('clientes',this)">
+      <span class="nav-icon">◉</span> Clientes
+    </a>
+    <a class="nav-item" onclick="showTab('sesiones',this)">
+      <span class="nav-icon">◇</span> Sesiones
+    </a>
+    <a class="nav-item" onclick="showTab('agenda',this)">
+      <span class="nav-icon">◫</span> Agenda
+    </a>
+
+    <div class="nav-section">Herramientas</div>
+    <a class="nav-item" onclick="showTab('herramientas',this)">
+      <span class="nav-icon">🎵</span> Frecuencias
+    </a>
+    <a class="nav-item" onclick="showTab('informes',this)">
+      <span class="nav-icon">◱</span> Informes
+    </a>
+    <a class="nav-item" onclick="showTab('backup',this)">
+      <span class="nav-icon">◳</span> Backup
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-wsp">
+      <a class="wsp-btn" href="https://wa.me/573132872150" target="_blank">
+        <span>📱</span> 313 287 2150
+      </a>
+      <a class="wsp-btn" href="https://wa.me/573137562070" target="_blank">
+        <span>📱</span> 313 756 2070
+      </a>
+    </div>
+    <div>Desarrollada por Vibras Positivas HM<br>Derechos de Autor Reservados</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-title" id="page-title">Dashboard</div>
+    <div class="topbar-right">
+      <div class="clock-badge" id="clock-badge">Cargando...</div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('modal-cliente')">+ Cliente</button>
+      <button class="btn btn-outline btn-sm" onclick="openModal('modal-sesion')">+ Sesión</button>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="tab-panel active" id="tab-dashboard">
+      <div class="card-grid" id="metrics-grid"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+        <div class="card">
+          <div class="card-title">Próximas sesiones</div>
+          <div id="proximas-sesiones"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Clientes recientes</div>
+          <div id="clientes-recientes"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Resumen del mes — <span id="mes-actual"></span></div>
+        <div id="resumen-mes"></div>
+      </div>
+    </div>
+
+    <!-- CLIENTES -->
+    <div class="tab-panel" id="tab-clientes">
+      <div class="section-header">
+        <input class="search-input" type="text" placeholder="Buscar cliente..." id="search-clientes" oninput="renderClientes()">
+        <button class="btn btn-primary" onclick="openModal('modal-cliente')">+ Nuevo cliente</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Teléfono</th>
+              <th>Programa</th>
+              <th>Progreso</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-clientes"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SESIONES -->
+    <div class="tab-panel" id="tab-sesiones">
+      <div class="section-header">
+        <div style="font-size:14px;color:var(--text2);">Registro de todas las sesiones</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="filtro-cliente-sesion" onchange="renderSesiones()" style="min-width:150px;">
+            <option value="">Todos los clientes</option>
+          </select>
+          <button class="btn btn-primary" onclick="openModal('modal-sesion')">+ Nueva sesión</button>
+        </div>
+      </div>
+      <div id="lista-sesiones"></div>
+    </div>
+
+    <!-- AGENDA -->
+    <div class="tab-panel" id="tab-agenda">
+      <div class="section-header">
+        <div style="font-size:14px;color:var(--text2);">Citas y recordatorios</div>
+        <button class="btn btn-primary" onclick="openModal('modal-cita')">+ Nueva cita</button>
+      </div>
+      <div id="lista-agenda"></div>
+    </div>
+
+    <!-- HERRAMIENTAS -->
+    <div class="tab-panel" id="tab-herramientas">
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-title">🎵 Frecuencias de Sonido</div>
+        <div class="tool-grid">
+          <div class="tool-card">
+            <div class="tool-icon">🎶</div>
+            <div class="tool-name">174 Hz</div>
+            <div class="tool-desc">Alivio del dolor físico y emocional. Anestesia natural.</div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon">🌊</div>
+            <div class="tool-name">285 Hz</div>
+            <div class="tool-desc">Regeneración celular. Sanación de tejidos y órganos.</div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon">✨</div>
+            <div class="tool-name">396 Hz</div>
+            <div class="tool-desc">Liberación del miedo y la culpa. Raíz de bloqueos.</div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon">🌀</div>
+            <div class="tool-name">417 Hz</div>
+            <div class="tool-desc">Facilita el cambio. Deshace situaciones negativas.</div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon">💚</div>
+            <div class="tool-name">432 Hz</div>
+            <div class="tool-desc">Armonía universal. Conexión con la naturaleza y el cosmos.</div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon">💫</div>
+            <div class="tool-name">528 Hz</div>
+            <div class="tool-desc">Frecuencia del amor. Reparación del ADN. Transformación.</div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon">🤝</div>
+            <div class="tool-name">639 Hz</div>
+            <div class="tool-desc">Relaciones interpersonales. Reconexión y comunicación.</div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon">🔮</div>
+            <div class="tool-name">741 Hz</div>
+            <div class="tool-desc">Expresión y soluciones. Despertar la intuición.</div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon">👁️</div>
+            <div class="tool-name">852 Hz</div>
+            <div class="tool-desc">Regreso al orden espiritual. Tercer ojo activo.</div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon">🌟</div>
+            <div class="tool-name">963 Hz</div>
+            <div class="tool-desc">Conciencia pura. Conexión divina y crown chakra.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="card">
+          <div class="card-title">⚛️ Energía Cuántica</div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.7;">
+            <p style="margin-bottom:10px;"><strong>Campo Cuántico:</strong> Todo está hecho de energía vibrando a diferentes frecuencias. El observador afecta la realidad observada.</p>
+            <p style="margin-bottom:10px;"><strong>Entrelazamiento:</strong> Las partículas subatómicas permanecen conectadas independientemente de la distancia.</p>
+            <p style="margin-bottom:10px;"><strong>Principio de Incertidumbre:</strong> La intención y la conciencia determinan los resultados. El pensamiento crea la realidad.</p>
+            <p><strong>Coherencia cardiaca:</strong> El corazón emite un campo electromagnético 5.000 veces más potente que el cerebro. Técnica de respiración 5-5-5.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🧠 Reprogramación Mental</div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.7;">
+            <p style="margin-bottom:10px;"><strong>Estados cerebrales:</strong> Beta (alerta), Alpha (relajación), Theta (meditación), Delta (sueño profundo).</p>
+            <p style="margin-bottom:10px;"><strong>Neuroplasticidad:</strong> El cerebro puede reorganizarse formando nuevas conexiones neuronales en cualquier etapa de la vida.</p>
+            <p style="margin-bottom:10px;"><strong>Afirmaciones cuánticas:</strong> Declaraciones en tiempo presente que reescriben el subconsciente mediante repetición consciente.</p>
+            <p><strong>Visualización creativa:</strong> El cerebro no distingue entre experiencia real e imaginada. La visualización activa los mismos circuitos neuronales.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFORMES -->
+    <div class="tab-panel" id="tab-informes">
+      <div class="informe-header">
+        <div class="informe-titulo">Informes & Exportación</div>
+        <div class="informe-sub">Genera reportes detallados de tu práctica holística</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+        <div class="card">
+          <div class="card-title">📊 Informe General</div>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.6;">Exporta todos los datos a Excel: clientes, sesiones, agenda y estadísticas del mes.</p>
+          <button class="btn btn-gold" onclick="exportarExcelCompleto()">⬇ Exportar todo a Excel</button>
+        </div>
+        <div class="card">
+          <div class="card-title">👤 Informe por Cliente</div>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.6;">Selecciona un cliente y exporta su historial completo de sesiones y notas.</p>
+          <select id="cliente-informe" style="width:100%;margin-bottom:10px;"></select>
+          <button class="btn btn-primary" onclick="exportarClienteExcel()">⬇ Exportar historial</button>
+        </div>
+        <div class="card">
+          <div class="card-title">📅 Informe Mensual</div>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.6;">Resumen del mes actual: sesiones realizadas, ingresos y progreso de clientes.</p>
+          <button class="btn btn-outline" onclick="exportarMensualExcel()">⬇ Exportar mes actual</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div id="vista-previa-informe"></div>
+    </div>
+
+    <!-- BACKUP -->
+    <div class="tab-panel" id="tab-backup">
+      <div class="alert alert-info">Realiza backup regularmente para proteger la información de tus clientes y sesiones.</div>
+      <div class="backup-grid">
+        <div class="backup-card">
+          <div class="backup-icon">💾</div>
+          <div class="backup-title">Exportar Backup</div>
+          <div class="backup-desc">Descarga un archivo JSON con todos los datos de la app: clientes, sesiones y agenda.</div>
+          <button class="btn btn-gold" onclick="exportarBackup()">⬇ Descargar Backup</button>
+        </div>
+        <div class="backup-card">
+          <div class="backup-icon">📂</div>
+          <div class="backup-title">Recuperar Backup</div>
+          <div class="backup-desc">Carga un archivo de backup previamente guardado para restaurar todos tus datos.</div>
+          <label class="btn btn-outline" style="display:inline-block;cursor:pointer;">
+            ⬆ Cargar Backup
+            <input type="file" accept=".json" style="display:none;" onchange="importarBackup(this)">
+          </label>
+        </div>
+        <div class="backup-card">
+          <div class="backup-icon">🗑️</div>
+          <div class="backup-title">Limpiar Datos</div>
+          <div class="backup-desc">Elimina todos los datos de la app. Esta acción es irreversible. Haz backup primero.</div>
+          <button class="btn btn-danger" onclick="limpiarDatos()">⚠ Borrar todo</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="card">
+        <div class="card-title">Estado del almacenamiento</div>
+        <div id="estado-storage" style="font-size:13px;color:var(--text2);line-height:2;"></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /layout -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MODAL CLIENTE -->
+<div class="modal-overlay" id="modal-cliente">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-cliente-title">Nuevo Cliente</div>
+      <button class="modal-close" onclick="closeModal('modal-cliente')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="cliente-edit-id">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nombre completo *</label>
+          <input type="text" id="c-nombre" placeholder="Nombre y apellidos">
+        </div>
+        <div class="form-group">
+          <label>Teléfono / WhatsApp *</label>
+          <input type="tel" id="c-telefono" placeholder="3XX XXX XXXX">
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" id="c-email" placeholder="correo@email.com">
+        </div>
+        <div class="form-group">
+          <label>Ciudad</label>
+          <input type="text" id="c-ciudad" placeholder="Bogotá" value="Bogotá">
+        </div>
+        <div class="form-group">
+          <label>Tipo de programa</label>
+          <select id="c-programa">
+            <option value="Frecuencias de Sonido">Frecuencias de Sonido</option>
+            <option value="Energía Cuántica">Energía Cuántica</option>
+            <option value="Reprogramación Mental">Reprogramación Mental</option>
+            <option value="Programa Holístico Integral">Programa Holístico Integral</option>
+            <option value="Sesión Única">Sesión Única</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Total de sesiones del programa</label>
+          <input type="number" id="c-total-sesiones" min="1" value="8">
+        </div>
+        <div class="form-group">
+          <label>Estado</label>
+          <select id="c-estado">
+            <option value="Nuevo">Nuevo</option>
+            <option value="Activo">Activo</option>
+            <option value="Completado">Completado</option>
+            <option value="Pausado">Pausado</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Fecha de inicio</label>
+          <input type="date" id="c-fecha-inicio">
+        </div>
+        <div class="form-group full">
+          <label>Objetivo / Intención del proceso</label>
+          <textarea id="c-objetivo" placeholder="¿Qué busca trabajar este cliente?"></textarea>
+        </div>
+        <div class="form-group full">
+          <label>Notas privadas del coach</label>
+          <textarea id="c-notas" placeholder="Observaciones personales, sensibilidades, contexto..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="guardarCliente()">Guardar cliente</button>
+        <button class="btn btn-outline" onclick="closeModal('modal-cliente')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SESION -->
+<div class="modal-overlay" id="modal-sesion">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-sesion-title">Nueva Sesión</div>
+      <button class="modal-close" onclick="closeModal('modal-sesion')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="sesion-edit-id">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Cliente *</label>
+          <select id="s-cliente"></select>
+        </div>
+        <div class="form-group">
+          <label>Fecha de la sesión *</label>
+          <input type="date" id="s-fecha">
+        </div>
+        <div class="form-group">
+          <label>Hora</label>
+          <input type="time" id="s-hora">
+        </div>
+        <div class="form-group">
+          <label>Tipo de trabajo</label>
+          <select id="s-tipo">
+            <option value="Frecuencias de Sonido">Frecuencias de Sonido</option>
+            <option value="Energía Cuántica">Energía Cuántica</option>
+            <option value="Reprogramación Mental">Reprogramación Mental</option>
+            <option value="Meditación guiada">Meditación guiada</option>
+            <option value="Sesión Holística Integral">Sesión Holística Integral</option>
+            <option value="Coherencia cardiaca">Coherencia cardiaca</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Número de sesión</label>
+          <input type="number" id="s-numero" min="1" value="1">
+        </div>
+        <div class="form-group full">
+          <label>Frecuencias utilizadas</label>
+          <div class="freq-select-grid" id="freq-tags">
+            <span class="freq-tag" onclick="toggleFreq(this,'174 Hz')">174 Hz</span>
+            <span class="freq-tag" onclick="toggleFreq(this,'285 Hz')">285 Hz</span>
+            <span class="freq-tag" onclick="toggleFreq(this,'396 Hz')">396 Hz</span>
+            <span class="freq-tag" onclick="toggleFreq(this,'417 Hz')">417 Hz</span>
+            <span class="freq-tag" onclick="toggleFreq(this,'432 Hz')">432 Hz</span>
+            <span class="freq-tag" onclick="toggleFreq(this,'528 Hz')">528 Hz</span>
+            <span class="freq-tag" onclick="toggleFreq(this,'639 Hz')">639 Hz</span>
+            <span class="freq-tag" onclick="toggleFreq(this,'741 Hz')">741 Hz</span>
+            <span class="freq-tag" onclick="toggleFreq(this,'852 Hz')">852 Hz</span>
+            <span class="freq-tag" onclick="toggleFreq(this,'963 Hz')">963 Hz</span>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Observaciones de la sesión</label>
+          <textarea id="s-observaciones" placeholder="¿Cómo estuvo la sesión? Energía del cliente, reacciones, momentos clave..."></textarea>
+        </div>
+        <div class="form-group full">
+          <label>Tareas / compromisos para el cliente</label>
+          <textarea id="s-tareas" placeholder="Ejercicios, afirmaciones, prácticas asignadas..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Valoración de la sesión (1-5)</label>
+          <select id="s-valoracion">
+            <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+            <option value="4">⭐⭐⭐⭐ Muy buena</option>
+            <option value="3">⭐⭐⭐ Regular</option>
+            <option value="2">⭐⭐ Difícil</option>
+            <option value="1">⭐ Por revisar</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Próxima sesión</label>
+          <input type="date" id="s-proxima">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="guardarSesion()">Guardar sesión</button>
+        <button class="btn btn-outline" onclick="closeModal('modal-sesion')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CITA -->
+<div class="modal-overlay" id="modal-cita">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Nueva Cita</div>
+      <button class="modal-close" onclick="closeModal('modal-cita')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="cita-edit-id">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Cliente</label>
+          <select id="ag-cliente"></select>
+        </div>
+        <div class="form-group">
+          <label>Fecha *</label>
+          <input type="date" id="ag-fecha">
+        </div>
+        <div class="form-group">
+          <label>Hora *</label>
+          <input type="time" id="ag-hora">
+        </div>
+        <div class="form-group">
+          <label>Tipo</label>
+          <select id="ag-tipo">
+            <option>Sesión de coaching</option>
+            <option>Evaluación inicial</option>
+            <option>Seguimiento</option>
+            <option>Sesión de cierre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Modalidad</label>
+          <select id="ag-modalidad">
+            <option>Virtual (videollamada)</option>
+            <option>Presencial - Bogotá</option>
+            <option>Llamada telefónica</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Notas</label>
+          <textarea id="ag-notas" placeholder="Recordatorios o indicaciones especiales..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="guardarCita()">Guardar cita</button>
+        <button class="btn btn-outline" onclick="closeModal('modal-cita')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETALLE CLIENTE -->
+<div class="modal-overlay" id="modal-detalle">
+  <div class="modal" style="max-width:700px;">
+    <div class="modal-header">
+      <div class="modal-title" id="detalle-titulo">Detalle del Cliente</div>
+      <button class="modal-close" onclick="closeModal('modal-detalle')">✕</button>
+    </div>
+    <div class="modal-body" id="detalle-body"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// DATOS
+// ═══════════════════════════════════════
+const KEYS = { clientes:'th_clientes', sesiones:'th_sesiones', agenda:'th_agenda' };
+
+function getData(k){ try{ return JSON.parse(localStorage.getItem(KEYS[k])||'[]'); }catch(e){ return []; } }
+function setData(k,v){ localStorage.setItem(KEYS[k], JSON.stringify(v)); }
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).substr(2,5); }
+
+// CLIENTES
+function getClientes(){ return getData('clientes'); }
+function saveClientes(d){ setData('clientes',d); }
+
+// SESIONES
+function getSesiones(){ return getData('sesiones'); }
+function saveSesiones(d){ setData('sesiones',d); }
+
+// AGENDA
+function getAgenda(){ return getData('agenda'); }
+function saveAgenda(d){ setData('agenda',d); }
+
+// ═══════════════════════════════════════
+// HORA COLOMBIA
+// ═══════════════════════════════════════
+function getColombiaDate(){
+  return new Date(new Date().toLocaleString('en-US',{timeZone:'America/Bogota'}));
+}
+function formatDate(d){
+  const dd=String(d.getDate()).padStart(2,'0');
+  const mm=String(d.getMonth()+1).padStart(2,'0');
+  const yyyy=d.getFullYear();
+  return `${dd}/${mm}/${yyyy}`;
+}
+function formatDateTime(d){
+  return formatDate(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+function updateClock(){
+  const now=getColombiaDate();
+  const dias=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const meses=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const h=String(now.getHours()).padStart(2,'0');
+  const m=String(now.getMinutes()).padStart(2,'0');
+  const s=String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('clock-badge').textContent=
+    `${dias[now.getDay()]} ${now.getDate()} ${meses[now.getMonth()]} ${now.getFullYear()} · ${h}:${m}:${s} (COL)`;
+}
+setInterval(updateClock,1000); updateClock();
+
+// ═══════════════════════════════════════
+// NAVEGACIÓN
+// ═══════════════════════════════════════
+const titles={dashboard:'Dashboard',clientes:'Clientes',sesiones:'Sesiones',agenda:'Agenda',
+  herramientas:'Herramientas Holísticas',informes:'Informes & Exportación',backup:'Backup & Recuperación'};
+
+function showTab(name,el){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(el) el.classList.add('active');
+  document.getElementById('page-title').textContent=titles[name]||name;
+  if(name==='clientes') renderClientes();
+  if(name==='sesiones') renderSesiones();
+  if(name==='agenda') renderAgenda();
+  if(name==='dashboard') renderDashboard();
+  if(name==='backup') renderStorageState();
+  if(name==='informes') populateInformeSelects();
+}
+
+// ═══════════════════════════════════════
+// MODALES
+// ═══════════════════════════════════════
+function openModal(id){
+  if(id==='modal-sesion') populateSesionSelects();
+  if(id==='modal-cita') populateCitaSelects();
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  if(id==='modal-cliente') resetClienteForm();
+  if(id==='modal-sesion') resetSesionForm();
+}
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('open'); });
+});
+
+// ═══════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════
+function toast(msg,dur=3000){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),dur);
+}
+
+// ═══════════════════════════════════════
+// CLIENTES — CRUD
+// ═══════════════════════════════════════
+function resetClienteForm(){
+  ['c-nombre','c-telefono','c-email','c-ciudad','c-objetivo','c-notas'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.value='';
+  });
+  document.getElementById('c-ciudad').value='Bogotá';
+  document.getElementById('c-total-sesiones').value='8';
+  document.getElementById('c-estado').value='Nuevo';
+  document.getElementById('c-programa').value='Frecuencias de Sonido';
+  document.getElementById('c-fecha-inicio').value='';
+  document.getElementById('cliente-edit-id').value='';
+  document.getElementById('modal-cliente-title').textContent='Nuevo Cliente';
+}
+
+function guardarCliente(){
+  const nombre=document.getElementById('c-nombre').value.trim();
+  const tel=document.getElementById('c-telefono').value.trim();
+  if(!nombre||!tel){ toast('⚠ Nombre y teléfono son obligatorios'); return; }
+  const clientes=getClientes();
+  const editId=document.getElementById('cliente-edit-id').value;
+  const now=getColombiaDate();
+  const obj={
+    id: editId||uid(),
+    nombre, telefono:tel,
+    email: document.getElementById('c-email').value.trim(),
+    ciudad: document.getElementById('c-ciudad').value.trim()||'Bogotá',
+    programa: document.getElementById('c-programa').value,
+    totalSesiones: parseInt(document.getElementById('c-total-sesiones').value)||8,
+    estado: document.getElementById('c-estado').value,
+    fechaInicio: document.getElementById('c-fecha-inicio').value,
+    objetivo: document.getElementById('c-objetivo').value.trim(),
+    notas: document.getElementById('c-notas').value.trim(),
+    fechaRegistro: editId? clientes.find(c=>c.id===editId)?.fechaRegistro : formatDateTime(now),
+    fechaActualizacion: formatDateTime(now)
+  };
+  if(editId){
+    const idx=clientes.findIndex(c=>c.id===editId);
+    if(idx>=0) clientes[idx]=obj;
+  } else {
+    clientes.push(obj);
+  }
+  saveClientes(clientes);
+  closeModal('modal-cliente');
+  renderClientes(); renderDashboard();
+  toast(`✓ Cliente ${nombre} ${editId?'actualizado':'registrado'}`);
+}
+
+function editarCliente(id){
+  const c=getClientes().find(cl=>cl.id===id);
+  if(!c) return;
+  document.getElementById('cliente-edit-id').value=c.id;
+  document.getElementById('c-nombre').value=c.nombre||'';
+  document.getElementById('c-telefono').value=c.telefono||'';
+  document.getElementById('c-email').value=c.email||'';
+  document.getElementById('c-ciudad').value=c.ciudad||'Bogotá';
+  document.getElementById('c-programa').value=c.programa||'Frecuencias de Sonido';
+  document.getElementById('c-total-sesiones').value=c.totalSesiones||8;
+  document.getElementById('c-estado').value=c.estado||'Nuevo';
+  document.getElementById('c-fecha-inicio').value=c.fechaInicio||'';
+  document.getElementById('c-objetivo').value=c.objetivo||'';
+  document.getElementById('c-notas').value=c.notas||'';
+  document.getElementById('modal-cliente-title').textContent='Editar Cliente';
+  openModal('modal-cliente');
+}
+
+function eliminarCliente(id){
+  if(!confirm('¿Eliminar este cliente y todas sus sesiones?')) return;
+  saveClientes(getClientes().filter(c=>c.id!==id));
+  saveSesiones(getSesiones().filter(s=>s.clienteId!==id));
+  renderClientes(); renderDashboard();
+  toast('Cliente eliminado');
+}
+
+function verDetalleCliente(id){
+  const c=getClientes().find(cl=>cl.id===id);
+  if(!c) return;
+  const sesiones=getSesiones().filter(s=>s.clienteId===id);
+  const prog=Math.round((sesiones.length/(c.totalSesiones||8))*100);
+  const colors=['ca-violet','ca-teal','ca-gold','ca-rose'];
+  const colorIdx=getClientes().findIndex(cl=>cl.id===id)%4;
+  const initials=c.nombre.split(' ').slice(0,2).map(n=>n[0]).join('').toUpperCase();
+  const tel=c.telefono.replace(/\D/g,'');
+  const telFull=tel.startsWith('57')?tel:'57'+tel;
+
+  document.getElementById('detalle-titulo').textContent=c.nombre;
+  document.getElementById('detalle-body').innerHTML=`
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+      <div class="client-avatar ${colors[colorIdx]}" style="width:60px;height:60px;font-size:22px;">${initials}</div>
+      <div>
+        <div style="font-size:18px;font-weight:500;">${c.nombre}</div>
+        <div style="font-size:13px;color:var(--text3);">${c.programa} · ${c.ciudad}</div>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <a class="wsp-action" href="https://wa.me/${telFull}" target="_blank">📱 ${c.telefono}</a>
+        </div>
+      </div>
+      <div style="margin-left:auto;text-align:right;">
+        <span class="badge ${c.estado==='Activo'?'badge-active':c.estado==='Nuevo'?'badge-new':c.estado==='Completado'?'badge-done':'badge-pending'}">${c.estado}</span>
+        <div style="font-size:12px;color:var(--text3);margin-top:6px;">Desde ${c.fechaInicio||'—'}</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+      <div class="metric-card metric-purple"><div class="metric-num">${sesiones.length}</div><div class="metric-label">Sesiones realizadas</div></div>
+      <div class="metric-card metric-gold"><div class="metric-num">${c.totalSesiones}</div><div class="metric-label">Total del programa</div></div>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div style="font-size:12px;color:var(--text3);margin-bottom:4px;">Progreso del programa — ${prog}%</div>
+      <div class="prog-bar" style="height:8px;"><div class="prog-fill" style="width:${Math.min(prog,100)}%"></div></div>
+    </div>
+    ${c.objetivo?`<div style="margin-bottom:12px;"><div style="font-size:12px;font-weight:500;color:var(--text2);margin-bottom:4px;">Objetivo</div><div style="font-size:13px;color:var(--text2);line-height:1.6;">${c.objetivo}</div></div>`:''}
+    ${c.notas?`<div style="margin-bottom:16px;background:var(--gold-pale);border-radius:8px;padding:12px;"><div style="font-size:11px;font-weight:500;color:#8B7A2A;margin-bottom:4px;">NOTAS PRIVADAS DEL COACH</div><div style="font-size:13px;color:var(--text2);">${c.notas}</div></div>`:''}
+    <div class="divider"></div>
+    <div style="font-size:13px;font-weight:500;color:var(--text2);margin-bottom:10px;">Historial de sesiones</div>
+    ${sesiones.length===0?'<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">Sin sesiones registradas</div></div>':
+    sesiones.map(s=>`
+      <div style="padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <span style="font-size:13px;font-weight:500;">Sesión ${s.numero} — ${s.tipo}</span>
+          <span style="font-size:12px;color:var(--violet);">${s.fecha}</span>
+        </div>
+        ${s.frecuencias?`<div style="font-size:11px;color:var(--text3);margin-bottom:4px;">🎵 ${s.frecuencias}</div>`:''}
+        ${s.observaciones?`<div style="font-size:12px;color:var(--text2);">${s.observaciones}</div>`:''}
+      </div>`).join('')}
+    <div style="margin-top:14px;display:flex;gap:8px;">
+      <button class="btn btn-outline btn-sm" onclick="editarCliente('${c.id}');closeModal('modal-detalle')">✏ Editar</button>
+      <button class="btn btn-primary btn-sm" onclick="abrirSesionParaCliente('${c.id}');closeModal('modal-detalle')">+ Nueva sesión</button>
+    </div>
+  `;
+  openModal('modal-detalle');
+}
+
+function abrirSesionParaCliente(id){
+  populateSesionSelects(id);
+  openModal('modal-sesion');
+}
+
+function renderClientes(){
+  const q=document.getElementById('search-clientes')?.value?.toLowerCase()||'';
+  const clientes=getClientes().filter(c=>c.nombre.toLowerCase().includes(q)||c.telefono.includes(q));
+  const tbody=document.getElementById('tabla-clientes');
+  if(!tbody) return;
+  if(clientes.length===0){
+    tbody.innerHTML=`<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">👥</div><div class="empty-text">No hay clientes registrados</div></div></td></tr>`;
+    return;
+  }
+  const sesiones=getSesiones();
+  const colors=['ca-violet','ca-teal','ca-gold','ca-rose'];
+  tbody.innerHTML=clientes.map((c,i)=>{
+    const ses=sesiones.filter(s=>s.clienteId===c.id).length;
+    const prog=Math.round((ses/(c.totalSesiones||8))*100);
+    const initials=c.nombre.split(' ').slice(0,2).map(n=>n[0]).join('').toUpperCase();
+    const tel=c.telefono.replace(/\D/g,'');
+    const telFull=tel.startsWith('57')?tel:'57'+tel;
+    return `<tr>
+      <td>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="client-avatar ${colors[i%4]}" style="width:36px;height:36px;font-size:13px;">${initials}</div>
+          <div>
+            <div style="font-weight:500;font-size:13px;cursor:pointer;color:var(--violet);" onclick="verDetalleCliente('${c.id}')">${c.nombre}</div>
+            <div style="font-size:11px;color:var(--text3);">${c.email||'—'}</div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <a class="wsp-action" href="https://wa.me/${telFull}" target="_blank">📱 ${c.telefono}</a>
+      </td>
+      <td style="font-size:13px;">${c.programa}</td>
+      <td>
+        <div style="font-size:12px;color:var(--text3);margin-bottom:3px;">${ses} / ${c.totalSesiones} sesiones</div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${Math.min(prog,100)}%"></div></div>
+      </td>
+      <td><span class="badge ${c.estado==='Activo'?'badge-active':c.estado==='Nuevo'?'badge-new':c.estado==='Completado'?'badge-done':'badge-pending'}">${c.estado}</span></td>
+      <td>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="verDetalleCliente('${c.id}')">Ver</button>
+          <button class="btn btn-outline btn-sm" onclick="editarCliente('${c.id}')">✏</button>
+          <button class="btn btn-danger btn-sm" onclick="eliminarCliente('${c.id}')">🗑</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════
+// SESIONES
+// ═══════════════════════════════════════
+let freqSeleccionadas=[];
+function toggleFreq(el,hz){
+  const idx=freqSeleccionadas.indexOf(hz);
+  if(idx>=0){ freqSeleccionadas.splice(idx,1); el.classList.remove('selected'); }
+  else { freqSeleccionadas.push(hz); el.classList.add('selected'); }
+}
+
+function resetSesionForm(){
+  ['s-observaciones','s-tareas'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('s-fecha').value='';
+  document.getElementById('s-hora').value='';
+  document.getElementById('s-proxima').value='';
+  document.getElementById('s-numero').value='1';
+  document.getElementById('s-valoracion').value='5';
+  document.getElementById('sesion-edit-id').value='';
+  document.getElementById('modal-sesion-title').textContent='Nueva Sesión';
+  freqSeleccionadas=[];
+  document.querySelectorAll('.freq-tag').forEach(t=>t.classList.remove('selected'));
+}
+
+function populateSesionSelects(preselect){
+  const clientes=getClientes();
+  const sel=document.getElementById('s-cliente');
+  if(!sel) return;
+  sel.innerHTML=clientes.map(c=>`<option value="${c.id}" ${preselect===c.id?'selected':''}>${c.nombre}</option>`).join('');
+  const filtro=document.getElementById('filtro-cliente-sesion');
+  if(filtro) filtro.innerHTML='<option value="">Todos los clientes</option>'+clientes.map(c=>`<option value="${c.id}">${c.nombre}</option>`).join('');
+}
+
+function guardarSesion(){
+  const cId=document.getElementById('s-cliente').value;
+  const fecha=document.getElementById('s-fecha').value;
+  if(!cId||!fecha){ toast('⚠ Cliente y fecha son obligatorios'); return; }
+  const now=getColombiaDate();
+  const editId=document.getElementById('sesion-edit-id').value;
+  const sesiones=getSesiones();
+  const obj={
+    id: editId||uid(),
+    clienteId: cId,
+    clienteNombre: getClientes().find(c=>c.id===cId)?.nombre||'',
+    fecha, hora: document.getElementById('s-hora').value,
+    tipo: document.getElementById('s-tipo').value,
+    numero: parseInt(document.getElementById('s-numero').value)||1,
+    frecuencias: freqSeleccionadas.join(', '),
+    observaciones: document.getElementById('s-observaciones').value.trim(),
+    tareas: document.getElementById('s-tareas').value.trim(),
+    valoracion: document.getElementById('s-valoracion').value,
+    proximaSesion: document.getElementById('s-proxima').value,
+    registradoEn: formatDateTime(now)
+  };
+  if(editId){
+    const idx=sesiones.findIndex(s=>s.id===editId);
+    if(idx>=0) sesiones[idx]=obj;
+  } else {
+    sesiones.push(obj);
+  }
+  saveSesiones(sesiones);
+  closeModal('modal-sesion');
+  renderSesiones(); renderDashboard();
+  toast('✓ Sesión registrada');
+}
+
+function renderSesiones(){
+  const filtroC=document.getElementById('filtro-cliente-sesion')?.value||'';
+  let sesiones=getSesiones();
+  if(filtroC) sesiones=sesiones.filter(s=>s.clienteId===filtroC);
+  sesiones=sesiones.sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  const cont=document.getElementById('lista-sesiones');
+  if(!cont) return;
+  if(sesiones.length===0){
+    cont.innerHTML='<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">No hay sesiones registradas</div></div>'; return;
+  }
+  const stars=v=>{ const n=parseInt(v)||5; return '⭐'.repeat(n); };
+  cont.innerHTML=sesiones.map(s=>`
+    <div class="sesion-card">
+      <div class="sesion-head">
+        <div>
+          <div class="sesion-nombre">${s.clienteNombre} — Sesión ${s.numero}</div>
+          <div class="sesion-tipo">${s.tipo}${s.frecuencias?' · '+s.frecuencias:''}</div>
+          ${s.observaciones?`<div style="font-size:12px;color:var(--text2);margin-top:5px;">${s.observaciones.substring(0,100)}${s.observaciones.length>100?'...':''}</div>`:''}
+          ${s.tareas?`<div style="font-size:12px;color:var(--violet);margin-top:3px;">📌 ${s.tareas.substring(0,80)}${s.tareas.length>80?'...':''}</div>`:''}
+        </div>
+        <div style="text-align:right;flex-shrink:0;margin-left:10px;">
+          <div class="sesion-fecha">${s.fecha}${s.hora?' '+s.hora:''}</div>
+          <div style="font-size:12px;margin-top:3px;">${stars(s.valoracion)}</div>
+          <div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;">
+            <button class="btn btn-outline btn-sm" onclick="eliminarSesion('${s.id}')">🗑</button>
+          </div>
+        </div>
+      </div>
+      ${s.proximaSesion?`<div style="font-size:12px;color:var(--teal);margin-top:6px;">📅 Próxima sesión: ${s.proximaSesion}</div>`:''}
+    </div>`).join('');
+}
+
+function eliminarSesion(id){
+  if(!confirm('¿Eliminar esta sesión?')) return;
+  saveSesiones(getSesiones().filter(s=>s.id!==id));
+  renderSesiones(); renderDashboard();
+  toast('Sesión eliminada');
+}
+
+// ═══════════════════════════════════════
+// AGENDA
+// ═══════════════════════════════════════
+function populateCitaSelects(){
+  const sel=document.getElementById('ag-cliente');
+  if(!sel) return;
+  const clientes=getClientes();
+  sel.innerHTML='<option value="">Sin cliente específico</option>'+clientes.map(c=>`<option value="${c.id}">${c.nombre}</option>`).join('');
+}
+
+function guardarCita(){
+  const fecha=document.getElementById('ag-fecha').value;
+  const hora=document.getElementById('ag-hora').value;
+  if(!fecha||!hora){ toast('⚠ Fecha y hora son obligatorias'); return; }
+  const cId=document.getElementById('ag-cliente').value;
+  const now=getColombiaDate();
+  const agenda=getAgenda();
+  const editId=document.getElementById('cita-edit-id').value;
+  const obj={
+    id: editId||uid(),
+    clienteId: cId,
+    clienteNombre: cId?getClientes().find(c=>c.id===cId)?.nombre||'':'General',
+    fecha, hora,
+    tipo: document.getElementById('ag-tipo').value,
+    modalidad: document.getElementById('ag-modalidad').value,
+    notas: document.getElementById('ag-notas').value.trim(),
+    registradoEn: formatDateTime(now)
+  };
+  if(editId){
+    const idx=agenda.findIndex(a=>a.id===editId);
+    if(idx>=0) agenda[idx]=obj;
+  } else { agenda.push(obj); }
+  saveAgenda(agenda);
+  closeModal('modal-cita');
+  renderAgenda(); renderDashboard();
+  toast('✓ Cita agendada');
+}
+
+function renderAgenda(){
+  const now=getColombiaDate();
+  const hoy=now.toISOString().split('T')[0];
+  let agenda=getAgenda().sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.hora.localeCompare(b.hora));
+  const cont=document.getElementById('lista-agenda');
+  if(!cont) return;
+  if(agenda.length===0){
+    cont.innerHTML='<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-text">No hay citas agendadas</div></div>'; return;
+  }
+  const proximas=agenda.filter(a=>a.fecha>=hoy);
+  const pasadas=agenda.filter(a=>a.fecha<hoy);
+  const dotColors=['dot-violet','dot-teal','dot-gold','dot-rose'];
+  const clientes=getClientes();
+  const renderCita=(a,i)=>{
+    const c=clientes.find(cl=>cl.id===a.clienteId);
+    const tel=c?.telefono?.replace(/\D/g,'')||'';
+    const telFull=tel?`57${tel.startsWith('57')?tel.slice(2):tel}`:'';
+    return `<div class="agenda-item" style="${a.fecha===hoy?'border-color:var(--violet);':''}">
+      <div class="agenda-dot ${dotColors[i%4]}"></div>
+      <div class="agenda-info">
+        <div class="agenda-cliente">${a.clienteNombre}</div>
+        <div class="agenda-tipo">${a.tipo} · ${a.modalidad}</div>
+        <div class="agenda-hora">📅 ${a.fecha} ${a.hora}</div>
+        ${a.notas?`<div style="font-size:12px;color:var(--text3);margin-top:3px;">${a.notas}</div>`:''}
+        ${telFull?`<a class="wsp-action" style="margin-top:6px;display:inline-flex;" href="https://wa.me/${telFull}?text=Hola%20${encodeURIComponent(a.clienteNombre)}%2C%20te%20recuerdo%20tu%20cita%20el%20${a.fecha}%20a%20las%20${a.hora}" target="_blank">📱 Recordar por WhatsApp</a>`:''}
+      </div>
+      <button class="btn btn-danger btn-sm" style="align-self:flex-start;" onclick="eliminarCita('${a.id}')">🗑</button>
+    </div>`;
+  };
+  cont.innerHTML=(proximas.length?`<div style="font-size:13px;font-weight:500;color:var(--text2);margin-bottom:12px;">Próximas (${proximas.length})</div><div class="agenda-grid">${proximas.map(renderCita).join('')}</div>`:'')
+  +(pasadas.length?`<div style="font-size:13px;font-weight:500;color:var(--text3);margin:20px 0 12px;">Pasadas (${pasadas.length})</div><div class="agenda-grid">${pasadas.map((a,i)=>`<div style="opacity:0.6;">${renderCita(a,i)}</div>`).join('')}</div>`:'');
+}
+
+function eliminarCita(id){
+  if(!confirm('¿Eliminar esta cita?')) return;
+  saveAgenda(getAgenda().filter(a=>a.id!==id));
+  renderAgenda(); renderDashboard();
+  toast('Cita eliminada');
+}
+
+// ═══════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════
+function renderDashboard(){
+  const clientes=getClientes();
+  const sesiones=getSesiones();
+  const agenda=getAgenda();
+  const now=getColombiaDate();
+  const hoy=now.toISOString().split('T')[0];
+  const mesActual=now.getMonth(); const anioActual=now.getFullYear();
+  const meses=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+
+  document.getElementById('mes-actual').textContent=meses[mesActual]+' '+anioActual;
+
+  const activos=clientes.filter(c=>c.estado==='Activo').length;
+  const sesMes=sesiones.filter(s=>{
+    const d=new Date(s.fecha+'T00:00:00');
+    return d.getMonth()===mesActual && d.getFullYear()===anioActual;
+  }).length;
+  const citasHoy=agenda.filter(a=>a.fecha===hoy).length;
+  const nuevos=clientes.filter(c=>c.estado==='Nuevo').length;
+
+  document.getElementById('metrics-grid').innerHTML=`
+    <div class="metric-card metric-purple"><div class="metric-num">${activos}</div><div class="metric-label">Clientes activos</div></div>
+    <div class="metric-card metric-gold"><div class="metric-num">${sesiones.length}</div><div class="metric-label">Sesiones totales</div></div>
+    <div class="metric-card metric-teal"><div class="metric-num">${sesMes}</div><div class="metric-label">Sesiones este mes</div></div>
+    <div class="metric-card metric-rose"><div class="metric-num">${citasHoy}</div><div class="metric-label">Citas hoy</div></div>
+  `;
+
+  // Próximas sesiones
+  const proxSes=sesiones.filter(s=>s.proximaSesion && s.proximaSesion>=hoy)
+    .sort((a,b)=>a.proximaSesion.localeCompare(b.proximaSesion)).slice(0,4);
+  const divPS=document.getElementById('proximas-sesiones');
+  if(divPS) divPS.innerHTML=proxSes.length===0?
+    '<div class="empty-state" style="padding:24px;"><div class="empty-icon">📋</div><div class="empty-text">Sin sesiones próximas</div></div>':
+    proxSes.map(s=>{
+      const tot=clientes.find(c=>c.id===s.clienteId)?.totalSesiones||8;
+      const sesCl=sesiones.filter(x=>x.clienteId===s.clienteId).length;
+      return `<div class="sesion-card">
+        <div class="sesion-head">
+          <div><div class="sesion-nombre">${s.clienteNombre}</div><div class="sesion-tipo">${s.tipo} · Sesión ${s.numero}/${tot}</div></div>
+          <div class="sesion-fecha">${s.proximaSesion}</div>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${Math.min(Math.round((sesCl/tot)*100),100)}%"></div></div>
+      </div>`;}).join('');
+
+  // Clientes recientes
+  const rec=clientes.slice(-4).reverse();
+  const divCR=document.getElementById('clientes-recientes');
+  if(divCR) divCR.innerHTML=rec.length===0?
+    '<div class="empty-state" style="padding:24px;"><div class="empty-icon">👥</div><div class="empty-text">Sin clientes aún</div></div>':
+    rec.map((c,i)=>{
+      const colors=['ca-violet','ca-teal','ca-gold','ca-rose'];
+      const initials=c.nombre.split(' ').slice(0,2).map(n=>n[0]).join('').toUpperCase();
+      return `<div class="client-row" style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);">
+        <div class="client-avatar ${colors[i%4]}" style="width:38px;height:38px;font-size:13px;">${initials}</div>
+        <div style="flex:1;"><div style="font-weight:500;font-size:13px;">${c.nombre}</div><div style="font-size:12px;color:var(--text3);">${c.programa}</div></div>
+        <span class="badge ${c.estado==='Activo'?'badge-active':c.estado==='Nuevo'?'badge-new':'badge-done'}">${c.estado}</span>
+      </div>`;}).join('');
+
+  // Resumen mes
+  const divRM=document.getElementById('resumen-mes');
+  const programas=['Frecuencias de Sonido','Energía Cuántica','Reprogramación Mental','Programa Holístico Integral'];
+  if(divRM) divRM.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
+    ${programas.map(p=>{
+      const n=clientes.filter(c=>c.programa===p && c.estado==='Activo').length;
+      return `<div class="metric-card"><div class="metric-num metric-purple" style="font-size:24px;color:var(--violet);">${n}</div><div class="metric-label">${p}</div></div>`;
+    }).join('')}
+  </div>`;
+}
+
+// ═══════════════════════════════════════
+// BACKUP
+// ═══════════════════════════════════════
+function exportarBackup(){
+  const now=getColombiaDate();
+  const data={
+    version: '1.0',
+    app: 'Tatiana Coach Holística',
+    desarrolladaPor: 'Vibras Positivas HM',
+    exportadoEn: formatDateTime(now),
+    clientes: getClientes(),
+    sesiones: getSesiones(),
+    agenda: getAgenda()
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`backup_tatiana_${now.toISOString().split('T')[0]}.json`;
+  a.click(); URL.revokeObjectURL(url);
+  toast('✓ Backup exportado correctamente');
+}
+
+function importarBackup(input){
+  const file=input.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(!data.clientes && !data.sesiones){ toast('⚠ Archivo inválido'); return; }
+      if(!confirm(`¿Recuperar backup del ${data.exportadoEn||'?'}?\nEsto reemplazará todos los datos actuales.`)) return;
+      if(data.clientes) saveClientes(data.clientes);
+      if(data.sesiones) saveSesiones(data.sesiones);
+      if(data.agenda) saveAgenda(data.agenda);
+      renderDashboard(); renderClientes(); renderSesiones(); renderAgenda();
+      renderStorageState();
+      toast(`✓ Backup recuperado: ${data.clientes?.length||0} clientes, ${data.sesiones?.length||0} sesiones`);
+    }catch(err){ toast('⚠ Error al leer el archivo'); }
+  };
+  reader.readAsText(file);
+}
+
+function limpiarDatos(){
+  if(!confirm('¿Estás segura de que deseas borrar TODOS los datos?\nEsta acción no se puede deshacer.\nTe recomendamos hacer un backup primero.')) return;
+  if(!confirm('Confirma una vez más: ¿Borrar TODOS los clientes, sesiones y agenda?')) return;
+  saveClientes([]); saveSesiones([]); saveAgenda([]);
+  renderDashboard(); renderStorageState();
+  toast('Todos los datos fueron eliminados');
+}
+
+function renderStorageState(){
+  const cl=getClientes(); const se=getSesiones(); const ag=getAgenda();
+  const total=JSON.stringify({clientes:cl,sesiones:se,agenda:ag}).length;
+  const div=document.getElementById('estado-storage');
+  if(div) div.innerHTML=`
+    <div>👥 Clientes: <strong>${cl.length}</strong></div>
+    <div>📋 Sesiones: <strong>${se.length}</strong></div>
+    <div>📅 Citas en agenda: <strong>${ag.length}</strong></div>
+    <div>💾 Tamaño aproximado: <strong>${(total/1024).toFixed(2)} KB</strong></div>
+    <div>📍 Almacenamiento: <strong>localStorage del navegador</strong></div>
+  `;
+}
+
+// ═══════════════════════════════════════
+// EXPORTAR EXCEL
+// ═══════════════════════════════════════
+function exportarExcelCompleto(){
+  const now=getColombiaDate();
+  const wb=XLSX.utils.book_new();
+  const clientes=getClientes();
+  const sesiones=getSesiones();
+  const agenda=getAgenda();
+
+  // Hoja clientes
+  const wsC=XLSX.utils.json_to_sheet(clientes.map(c=>({
+    'Nombre': c.nombre, 'Teléfono': c.telefono, 'Email': c.email||'',
+    'Ciudad': c.ciudad, 'Programa': c.programa,
+    'Total Sesiones': c.totalSesiones, 'Estado': c.estado,
+    'Fecha Inicio': c.fechaInicio||'', 'Objetivo': c.objetivo||'',
+    'Registrado En': c.fechaRegistro||''
+  })));
+  XLSX.utils.book_append_sheet(wb, wsC, 'Clientes');
+
+  // Hoja sesiones
+  const wsS=XLSX.utils.json_to_sheet(sesiones.map(s=>({
+    'Cliente': s.clienteNombre, 'Fecha': s.fecha, 'Hora': s.hora||'',
+    'Tipo': s.tipo, 'Sesión Nº': s.numero,
+    'Frecuencias': s.frecuencias||'', 'Observaciones': s.observaciones||'',
+    'Tareas': s.tareas||'', 'Valoración': s.valoracion,
+    'Próxima Sesión': s.proximaSesion||''
+  })));
+  XLSX.utils.book_append_sheet(wb, wsS, 'Sesiones');
+
+  // Hoja agenda
+  const wsA=XLSX.utils.json_to_sheet(agenda.map(a=>({
+    'Cliente': a.clienteNombre, 'Fecha': a.fecha, 'Hora': a.hora,
+    'Tipo': a.tipo, 'Modalidad': a.modalidad, 'Notas': a.notas||''
+  })));
+  XLSX.utils.book_append_sheet(wb, wsA, 'Agenda');
+
+  XLSX.writeFile(wb, `tatiana_coach_completo_${now.toISOString().split('T')[0]}.xlsx`);
+  toast('✓ Excel completo exportado');
+}
+
+function exportarClienteExcel(){
+  const id=document.getElementById('cliente-informe').value;
+  if(!id){ toast('⚠ Selecciona un cliente'); return; }
+  const cliente=getClientes().find(c=>c.id===id);
+  const sesiones=getSesiones().filter(s=>s.clienteId===id);
+  const wb=XLSX.utils.book_new();
+  const wsI=XLSX.utils.json_to_sheet([{
+    'Nombre': cliente.nombre, 'Teléfono': cliente.telefono,
+    'Email': cliente.email||'', 'Ciudad': cliente.ciudad,
+    'Programa': cliente.programa, 'Total Sesiones': cliente.totalSesiones,
+    'Estado': cliente.estado, 'Fecha Inicio': cliente.fechaInicio||'',
+    'Objetivo': cliente.objetivo||'', 'Notas Coach': cliente.notas||''
+  }]);
+  XLSX.utils.book_append_sheet(wb, wsI, 'Datos Cliente');
+  const wsS=XLSX.utils.json_to_sheet(sesiones.map(s=>({
+    'Fecha': s.fecha, 'Hora': s.hora||'', 'Tipo': s.tipo,
+    'Sesión Nº': s.numero, 'Frecuencias': s.frecuencias||'',
+    'Observaciones': s.observaciones||'', 'Tareas': s.tareas||'',
+    'Valoración': s.valoracion, 'Próxima Sesión': s.proximaSesion||''
+  })));
+  XLSX.utils.book_append_sheet(wb, wsS, 'Sesiones');
+  const nombre=cliente.nombre.replace(/\s+/g,'_');
+  XLSX.writeFile(wb, `historial_${nombre}.xlsx`);
+  toast(`✓ Historial de ${cliente.nombre} exportado`);
+}
+
+function exportarMensualExcel(){
+  const now=getColombiaDate();
+  const mes=now.getMonth(); const anio=now.getFullYear();
+  const meses=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const sesiones=getSesiones().filter(s=>{
+    const d=new Date(s.fecha+'T00:00:00');
+    return d.getMonth()===mes && d.getFullYear()===anio;
+  });
+  const wb=XLSX.utils.book_new();
+  const wsS=XLSX.utils.json_to_sheet(sesiones.map(s=>({
+    'Cliente': s.clienteNombre, 'Fecha': s.fecha, 'Hora': s.hora||'',
+    'Tipo': s.tipo, 'Sesión Nº': s.numero,
+    'Frecuencias': s.frecuencias||'', 'Observaciones': s.observaciones||'',
+    'Valoración': s.valoracion
+  })));
+  XLSX.utils.book_append_sheet(wb, wsS, `Sesiones ${meses[mes]}`);
+  XLSX.writeFile(wb, `sesiones_${meses[mes]}_${anio}.xlsx`);
+  toast(`✓ Informe de ${meses[mes]} exportado`);
+}
+
+function populateInformeSelects(){
+  const sel=document.getElementById('cliente-informe');
+  if(!sel) return;
+  const clientes=getClientes();
+  sel.innerHTML=clientes.map(c=>`<option value="${c.id}">${c.nombre}</option>`).join('');
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+window.addEventListener('DOMContentLoaded',()=>{
+  const now=getColombiaDate();
+  document.getElementById('c-fecha-inicio').value=now.toISOString().split('T')[0];
+  document.getElementById('s-fecha').value=now.toISOString().split('T')[0];
+  const hh=String(now.getHours()).padStart(2,'0');
+  const mm=String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('s-hora').value=`${hh}:${mm}`;
+  renderDashboard();
+  populateSesionSelects();
+  populateCitaSelects();
+});
+</script>
+</body>
+</html>
